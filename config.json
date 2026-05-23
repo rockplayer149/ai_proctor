@@ -1,0 +1,22 @@
+{
+  "gaze_off_screen_threshold_deg": 20,
+  "gaze_off_screen_min_seconds": 3,
+  "voice_detection_min_seconds": 1.5,
+  "ai_answer_check_interval_seconds": 30,
+  "ai_answer_flag_threshold": 70,
+  "risk_thresholds": {
+    "amber": 31,
+    "red": 61,
+    "critical": 81
+  },
+  "ollama_endpoint": "http://localhost:11434",
+  "ollama_model": "llama3.2:3b",
+  "save_screen_snapshots": false,
+  "snapshot_interval_seconds": 10,
+  "kiosk_mode": false,
+  "voice_transcription": false,
+  "max_login_attempts": 5,
+  "lockout_minutes": 15,
+  "sidecar_port": 8321,
+  "sidecar_host": "127.0.0.1"
+}

@@ -1,0 +1,40 @@
+# ─── Dependencies ────────────────────────────
+node_modules/
+python/venv/
+python/__pycache__/
+python/detectors/__pycache__/
+
+# ─── Build output ────────────────────────────
+dist/
+build/
+*.egg-info/
+
+# ─── AI model weights (downloaded at install) ─
+python/yolov8n.pt
+
+# ─── Runtime data ────────────────────────────
+data/examguard.db
+data/snapshots/
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ─── OS files ────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── IDE ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Logs ────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ─── Environment ─────────────────────────────
+.env
+.env.local

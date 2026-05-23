@@ -1,0 +1,58 @@
+{
+  "name": "examguard",
+  "version": "1.0.0",
+  "description": "AI-Powered Proctored Exam Detector — Electron + React + Python",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "vite build && electron-builder",
+    "build:python": "cd python && pyinstaller main.py --onefile --name examguard-sidecar",
+    "init-db": "node scripts/init-db.js"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "axios": "^1.7.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-router-dom": "^6.24.0",
+    "recharts": "^2.12.0",
+    "jspdf": "^2.5.1",
+    "html2canvas": "^1.4.1",
+    "vite": "^5.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "electron-builder": "^24.13.0",
+    "concurrently": "^8.2.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.examguard.desktop",
+    "productName": "ExamGuard",
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "db/**/*",
+      "config.json"
+    ],
+    "extraResources": [
+      {
+        "from": "python/dist/examguard-sidecar",
+        "to": "sidecar"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  },
+  "license": "MIT"
+}
